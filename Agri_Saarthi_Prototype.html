@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agri Saarthi · Unnat Kisan — Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#FFD117;
+  --yellow-soft:#FFE873;
+  --green-900:#1C5545;
+  --green-700:#27735C;
+  --green-050:#EAF4EF;
+  --leaf:#2FB673;
+  --fire:#E4572E;
+  --fire-soft:#FDEBE4;
+  --amber:#E3A008;
+  --amber-soft:#FCF1D9;
+  --ink:#3A3F3B;
+  --muted:#98A09B;
+  --line:#ECEFEA;
+  --pill:#F1F2F0;
+  --card:#FFFFFF;
+  --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:'Quicksand',system-ui,sans-serif;
+  background:#20342C;
+  background-image:radial-gradient(1200px 600px at 70% -10%,#2E4A3E 0%,#20342C 55%);
+  color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;
+  padding:28px 16px 48px;
+  min-height:100vh;
+}
+
+/* ---------- prototype chrome (outside the phone) ---------- */
+.proto-head{color:#DCEAD9;text-align:center;margin-bottom:14px}
+.proto-head h1{font-size:20px;font-weight:700;letter-spacing:.3px}
+.proto-head h1 span{color:var(--yellow)}
+.proto-head p{font-size:12.5px;color:#9DBBA9;margin-top:4px}
+.proto-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:920px;margin-bottom:20px}
+.proto-nav button{
+  font-family:inherit;font-weight:600;font-size:12px;color:#CFE3D2;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  padding:7px 13px;border-radius:999px;cursor:pointer;transition:.15s;
+}
+.proto-nav button:hover{background:rgba(255,255,255,.16)}
+.proto-nav button.on{background:var(--yellow);border-color:var(--yellow);color:#274236}
+.proto-nav .grp{color:#6E8B7A;font-size:11px;font-weight:700;align-self:center;letter-spacing:.12em;text-transform:uppercase;margin:0 2px 0 10px}
+
+/* ---------- phone ---------- */
+.phone{
+  width:390px;max-width:100%;height:844px;background:#fff;border-radius:46px;
+  box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 10px #10201A,0 0 0 12px #2C4437;
+  overflow:hidden;position:relative;flex:none;
+}
+.statusbar{
+  position:absolute;top:0;left:0;right:0;height:48px;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 26px;font-weight:700;font-size:15px;color:#fff;pointer-events:none;
+}
+.statusbar .notch{position:absolute;left:50%;top:9px;transform:translateX(-50%);
+  width:118px;height:30px;background:#000;border-radius:18px}
+.statusbar .sys{display:flex;gap:5px;align-items:center;font-size:11px;letter-spacing:1px}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;background:#F7F8F6}
+.screen.on{display:flex}
+.scroll{flex:1;overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+
+/* ---------- shared app header ---------- */
+.apphead{
+  background:var(--green-900);color:#fff;padding:58px 20px 16px;flex:none;
+  display:flex;align-items:center;gap:12px;
+}
+.apphead .back{width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.14);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;flex:none}
+.apphead .t{flex:1;min-width:0}
+.apphead .t .mod{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);font-weight:700}
+.apphead .t h2{font-size:18px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apphead .t .sub{font-size:11.5px;color:#BFD8C9;font-weight:600;margin-top:1px}
+.apphead .av{width:38px;height:38px;border-radius:50%;background:var(--yellow);color:#274236;
+  font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+.apphead .bell{position:relative;width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.14);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;font-size:15px}
+.apphead .bell .dot{position:absolute;top:6px;right:7px;width:8px;height:8px;border-radius:50%;
+  background:var(--fire);border:2px solid var(--green-900)}
+
+/* ---------- bottom nav ---------- */
+.tabbar{
+  flex:none;background:#fff;border-top:1px solid var(--line);
+  display:flex;align-items:flex-end;justify-content:space-around;
+  padding:8px 6px 22px;position:relative;z-index:40;
+}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;font-weight:700;
+  color:var(--muted);cursor:pointer;width:64px;letter-spacing:.02em}
+.tab .ic{font-size:19px;line-height:1}
+.tab.on{color:var(--green-900)}
+.tab.fab{margin-top:-34px}
+.tab.fab .ic{
+  width:56px;height:56px;border-radius:50%;background:var(--yellow);
+  box-shadow:0 8px 18px rgba(227,160,8,.45),0 0 0 6px #fff;
+  display:flex;align-items:center;justify-content:center;font-size:24px;color:#274236;
+}
+.tab.fab span{color:#274236}
+
+/* ---------- generic components ---------- */
+.pad{padding:16px 18px 28px}
+.sect{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:20px 2px 10px}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:0 2px 10px rgba(28,60,45,.06)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;
+  font-family:inherit;font-weight:700;font-size:15px;border-radius:999px;padding:15px 22px;width:100%;transition:.15s}
+.btn.green{background:var(--green-900);color:#fff}
+.btn.green:hover{background:#164437}
+.btn.yellow{background:var(--yellow);color:#274236}
+.btn.ghost{background:#fff;color:var(--green-900);box-shadow:inset 0 0 0 2px var(--green-900)}
+.btn.sm{width:auto;padding:9px 16px;font-size:12.5px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;
+  padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+.chip.new{background:var(--fire-soft);color:var(--fire)}
+.chip.ack{background:var(--amber-soft);color:#B07E06}
+.chip.done{background:var(--green-050);color:var(--green-700)}
+.chip.sat{background:#E8F0FB;color:#3568B8}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:700;color:#5C665F;margin:0 4px 6px}
+.field .in,.field select,.field textarea{
+  width:100%;background:var(--pill);border:2px solid transparent;border-radius:16px;
+  padding:14px 16px;font-family:inherit;font-size:14.5px;font-weight:600;color:var(--ink);outline:none;
+}
+.field .in:focus,.field select:focus,.field textarea:focus{border-color:var(--green-700);background:#fff}
+.field textarea{resize:none;height:84px}
+.seg{display:flex;background:var(--pill);border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;border:none;background:transparent;border-radius:999px;padding:10px 6px;
+  font-family:inherit;font-weight:700;font-size:12.5px;color:#6C756F;cursor:pointer;transition:.15s}
+.seg button.on{background:var(--green-900);color:#fff}
+</style>
+</head>
+<body>
+
+<div class="proto-head">
+  <h1>Agri <span>Saarthi</span> · Escalation Matrix — clickable prototype</h1>
+  <p>Module under Unnat Kisan · Village Nodal Officer → Cluster Officer → District Head</p>
+</div>
+<div class="proto-nav" id="protoNav">
+  <span class="grp">Entry</span>
+  <button data-s="scr-login">Login</button>
+  <span class="grp">Nodal Officer</span>
+  <button data-s="scr-vno">Dashboard</button>
+  <button data-s="scr-report">Report Incident</button>
+  <button data-s="scr-incidents">Incident Log</button>
+  <button data-s="scr-detail">Incident Detail</button>
+  <span class="grp">Cluster</span>
+  <button data-s="scr-cluster">Cluster Dashboard</button>
+  <span class="grp">District</span>
+  <button data-s="scr-district">District Dashboard</button>
+  <span class="grp">Common</span>
+  <button data-s="scr-chats">Chats</button>
+  <button data-s="scr-chat">Chat Thread</button>
+  <button data-s="scr-alerts">Alerts</button>
+</div>
+
+<div class="phone" id="phone">
+  <div class="statusbar" id="sb">
+    <span>9:41</span><div class="notch"></div>
+    <span class="sys">▪▪▪▪ &nbsp;📶 &nbsp;🔋</span>
+  </div>
+
+  <!-- ============ LOGIN ============ -->
+  <section class="screen on" id="scr-login">
+    <div class="scroll" style="background:var(--yellow)">
+      <svg viewBox="0 0 390 250" style="display:block;width:100%" xmlns="http://www.w3.org/2000/svg">
+        <rect width="390" height="250" fill="#FFD117"/>
+        <path d="M40 40 L150 150 L120 160 Z" fill="#F0B90B" opacity=".6"/>
+        <path d="M120 20 L220 140 L190 150 Z" fill="#F0B90B" opacity=".5"/>
+        <ellipse cx="60" cy="52" rx="26" ry="11" fill="#fff"/><ellipse cx="84" cy="46" rx="18" ry="9" fill="#fff"/>
+        <ellipse cx="330" cy="40" rx="30" ry="12" fill="#fff"/><ellipse cx="300" cy="48" rx="18" ry="9" fill="#fff"/>
+        <rect y="188" width="390" height="26" fill="#8A6E5D"/>
+        <rect y="182" width="390" height="10" fill="#2E7D5B"/>
+        <rect y="214" width="390" height="36" fill="#FFD117"/>
+        <circle cx="40" cy="228" r="5" fill="#B99B7A"/><circle cx="90" cy="238" r="4" fill="#A98F73"/>
+        <circle cx="160" cy="226" r="6" fill="#B99B7A"/><circle cx="235" cy="236" r="4" fill="#A98F73"/>
+        <circle cx="300" cy="227" r="5" fill="#B99B7A"/><circle cx="352" cy="238" r="4" fill="#B99B7A"/>
+        <!-- tractor -->
+        <g transform="translate(215,72)">
+          <rect x="10" y="38" width="120" height="42" rx="10" fill="#2FA05A"/>
+          <rect x="72" y="6" width="52" height="48" rx="8" fill="#237A46"/>
+          <rect x="80" y="12" width="36" height="26" rx="5" fill="#BFE3EA"/>
+          <rect x="0" y="52" width="26" height="18" rx="6" fill="#237A46"/>
+          <circle cx="42" cy="92" r="26" fill="#3A3A3A"/><circle cx="42" cy="92" r="13" fill="#F5C518"/>
+          <circle cx="112" cy="86" r="34" fill="#3A3A3A"/><circle cx="112" cy="86" r="17" fill="#F5C518"/>
+          <rect x="96" y="-6" width="5" height="14" rx="2" fill="#444"/><circle cx="98.5" cy="-8" r="4" fill="#F08A24"/>
+        </g>
+        <!-- tiller -->
+        <g transform="translate(38,96)">
+          <rect x="0" y="20" width="74" height="30" rx="9" fill="#2FA05A"/>
+          <rect x="8" y="8" width="42" height="20" rx="6" fill="#6B6F6C"/>
+          <circle cx="52" cy="66" r="22" fill="#3A3A3A"/><circle cx="52" cy="66" r="10" fill="#F5C518"/>
+          <path d="M70 26 L128 -14 L134 -8 L82 34 Z" fill="#237A46"/>
+          <rect x="120" y="-22" width="26" height="7" rx="3" transform="rotate(28 120 -22)" fill="#555"/>
+        </g>
+      </svg>
+      <div style="background:#fff;border-radius:36px 36px 0 0;margin-top:-22px;min-height:560px;padding:26px 24px 30px">
+        <div style="color:var(--muted);font-size:19px;font-weight:500">Login</div>
+        <h2 style="color:var(--green-900);font-size:24px;font-weight:700;margin-top:2px">Agri Saarthi <span style="color:#9AA09B;font-size:13px;font-weight:600">· Unnat Kisan</span></h2>
+        <p style="font-size:12.5px;color:#7C857F;font-weight:600;margin-top:4px">Crop residue burning — daily reporting &amp; escalation</p>
+
+        <div class="sect" style="margin-top:22px">Login as</div>
+        <div class="seg" id="roleSeg">
+          <button class="on" data-role="vno">🌾 Nodal Officer</button>
+          <button data-role="cluster">🏢 Cluster Officer</button>
+          <button data-role="district">🛡️ District Head</button>
+        </div>
+
+        <div class="field" style="margin-top:18px">
+          <label>Mobile Number / Employee ID</label>
+          <input class="in" placeholder="e.g. 98•••• ••210" value="98140 22210">
+        </div>
+        <div style="display:flex;justify-content:flex-end">
+          <button class="btn green sm" onclick="document.getElementById('otpRow').style.display='block'">Generate OTP</button>
+        </div>
+        <div id="otpRow" style="display:none">
+          <div class="field" style="margin-top:10px">
+            <label>Enter OTP</label>
+            <input class="in" placeholder="• • • •" value="4  8  2  6" style="letter-spacing:8px;text-align:center">
+          </div>
+        </div>
+        <button class="btn yellow" style="margin-top:16px" onclick="login()">Login securely</button>
+        <p style="text-align:center;font-size:11px;color:var(--muted);font-weight:600;margin-top:14px">
+          Mapped hierarchy: Village → Cluster → District · Ludhiana</p>
+        <p style="text-align:center;font-size:11.5px;color:#6C756F;font-weight:700;margin-top:26px;font-style:italic">©Powered by Weexcel</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VNO DASHBOARD ============ -->
+  <section class="screen" id="scr-vno">
+    <div class="apphead">
+      <div class="av">GS</div>
+      <div class="t">
+        <div class="mod">Agri Saarthi · Nodal Officer</div>
+        <h2>Sat Sri Akal, Gurpreet</h2>
+        <div class="sub">Villages: Kaunke Kalan, Akhara · Jagraon</div>
+      </div>
+      <div class="bell" onclick="go('scr-alerts')">🔔<span class="dot"></span></div>
+    </div>
+    <div class="scroll">
+      <div class="pad">
+        <!-- date strip -->
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div style="font-size:12.5px;font-weight:700;color:#5C665F">Today · Mon, 20 Jul 2026</div>
+          <span class="chip done">Daily report pending ✎</span>
+        </div>
+
+        <!-- signature tri-stat -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="card" style="grid-column:1/-1;display:flex;gap:14px;align-items:center;background:linear-gradient(115deg,#1C5545,#27735C);color:#fff">
+            <div style="flex:1">
+              <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);font-weight:700">Action taken</div>
+              <div style="font-size:30px;font-weight:700;line-height:1.1">9 <span style="font-size:14px;color:#BFD8C9">of 12</span></div>
+              <div style="font-size:11.5px;color:#BFD8C9;font-weight:600;margin-top:2px">Yes: 9 · No / pending: 3</div>
+            </div>
+            <svg width="76" height="76" viewBox="0 0 76 76">
+              <circle cx="38" cy="38" r="30" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/>
+              <circle cx="38" cy="38" r="30" fill="none" stroke="#FFD117" stroke-width="10"
+                stroke-dasharray="141 188" stroke-linecap="round" transform="rotate(-90 38 38)"/>
+              <text x="38" y="43" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Quicksand">75%</text>
+            </svg>
+          </div>
+          <div class="card">
+            <div style="font-size:22px">🛰️</div>
+            <div style="font-size:26px;font-weight:700;margin-top:4px">14</div>
+            <div style="font-size:11px;font-weight:700;color:var(--muted);line-height:1.35">Incidents flagged by<br>Remote Sensing</div>
+          </div>
+          <div class="card">
+            <div style="font-size:22px">📍</div>
+            <div style="font-size:26px;font-weight:700;margin-top:4px">12</div>
+            <div style="font-size:11px;font-weight:700;color:var(--muted);line-height:1.35">Verified on ground<br>by Nodal Officer</div>
+          </div>
+        </div>
+
+        <button class="btn green" style="margin-top:14px" onclick="go('scr-report')">🔥 Report today's incident</button>
+
+        <div class="sect">Satellite alerts to verify (2)</div>
+        <div class="card" style="display:flex;gap:12px;align-items:center;margin-bottom:10px">
+          <div style="width:44px;height:44px;border-radius:14px;background:#E8F0FB;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none">🛰️</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:700;font-size:13.5px">Fire signature · Kaunke Kalan</div>
+            <div style="font-size:11px;color:var(--muted);font-weight:600">30.87°N, 75.47°E · VIIRS pass 13:42</div>
+          </div>
+          <button class="btn sm yellow" onclick="go('scr-report')">Verify</button>
+        </div>
+        <div class="card" style="display:flex;gap:12px;align-items:center">
+          <div style="width:44px;height:44px;border-radius:14px;background:#E8F0FB;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none">🛰️</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:700;font-size:13.5px">Fire signature · Akhara</div>
+            <div style="font-size:11px;color:var(--muted);font-weight:600">30.79°N, 75.49°E · VIIRS pass 13:42</div>
+          </div>
+          <button class="btn sm yellow" onclick="go('scr-report')">Verify</button>
+        </div>
+
+        <div class="sect">Recent reports</div>
+        <div class="card" style="padding:6px 16px">
+          <div class="row-inc" onclick="go('scr-detail')">
+            <div class="ric" style="background:var(--fire-soft)">🔥</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-weight:700;font-size:13.5px">Crop residue burning · 2.5 acre</div>
+              <div style="font-size:11px;color:var(--muted);font-weight:600">Kaunke Kalan · Khasra 214/2 · 11:20 AM</div>
+            </div>
+            <span class="chip ack">Escalated</span>
+          </div>
+          <div class="row-inc" onclick="go('scr-detail')">
+            <div class="ric" style="background:var(--green-050)">✅</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-weight:700;font-size:13.5px">Burning stopped · challan issued</div>
+              <div style="font-size:11px;color:var(--muted);font-weight:600">Akhara · Khasra 88 · Yesterday</div>
+            </div>
+            <span class="chip done">Action: Yes</span>
+          </div>
+          <div class="row-inc" style="border-bottom:none" onclick="go('scr-detail')">
+            <div class="ric" style="background:var(--amber-soft)">🕓</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-weight:700;font-size:13.5px">Awaiting field team</div>
+              <div style="font-size:11px;color:var(--muted);font-weight:600">Kaunke Kalan · Khasra 51 · Yesterday</div>
+            </div>
+            <span class="chip new">Action: No</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tabbar" data-nav></div>
+  </section>
+
+  <!-- ============ REPORT INCIDENT ============ -->
+  <section class="screen" id="scr-report">
+    <div class="apphead">
+      <div class="back" onclick="goHome()">←</div>
+      <div class="t">
+        <div class="mod">Daily activity report</div>
+        <h2>Report incident</h2>
+        <div class="sub">Auto-notifies Cluster Officer &amp; District Head</div>
+      </div>
+    </div>
+    <div class="scroll"><div class="pad">
+      <div class="field">
+        <label>Village</label>
+        <select><option>Kaunke Kalan</option><option>Akhara</option></select>
+      </div>
+      <div class="field">
+        <label>Activity type</label>
+        <div class="seg">
+          <button class="on">🔥 Residue burning</button>
+          <button>🌱 Advisory visit</button>
+          <button>✅ No event</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field"><label>Date</label><input class="in" value="20 Jul 2026"></div>
+        <div class="field"><label>Time observed</label><input class="in" value="11:20 AM"></div>
+      </div>
+      <div class="field">
+        <label>Location</label>
+        <div class="in" style="display:flex;align-items:center;gap:10px;cursor:pointer">
+          <span style="font-size:18px">📍</span>
+          <span style="flex:1">30.8712° N, 75.4735° E · Khasra 214/2</span>
+          <span style="color:var(--green-700);font-weight:700;font-size:12px">GPS ✓</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field"><label>Area affected (acre)</label><input class="in" value="2.5"></div>
+        <div class="field"><label>Severity</label>
+          <select><option>High — active fire</option><option>Medium — smouldering</option><option>Low — burnt patch</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Reason of fire event</label>
+        <select>
+          <option>Machine not available — farmer unable to manage residue</option>
+          <option>Fired straw despite machinery available in village</option>
+          <option>Baler not available</option>
+          <option>Machine available but booking window missed</option>
+          <option>Labour shortage / short sowing window</option>
+          <option>Farmer unaware of in-situ management options</option>
+          <option>Other (specify in remarks)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Linked satellite alert</label>
+        <div class="in" style="display:flex;align-items:center;gap:8px">
+          <span class="chip sat">🛰️ RS-2026-0714</span>
+          <span style="font-size:12px;color:var(--muted);font-weight:600">VIIRS 13:42 pass · matched</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>Photo evidence</label>
+        <div style="display:flex;gap:10px">
+          <div style="width:82px;height:82px;border-radius:16px;background:linear-gradient(160deg,#F5C77E,#E4572E);display:flex;align-items:flex-end;justify-content:flex-end;padding:6px;font-size:11px;color:#fff;font-weight:700">11:20</div>
+          <div style="width:82px;height:82px;border-radius:16px;background:linear-gradient(160deg,#C9D8C4,#8FA88B);display:flex;align-items:flex-end;justify-content:flex-end;padding:6px;font-size:11px;color:#fff;font-weight:700">11:22</div>
+          <div style="width:82px;height:82px;border-radius:16px;background:var(--pill);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--muted);cursor:pointer">📷</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Remarks</label>
+        <textarea>Active burning in paddy field, north of link road. Farmer identified; counselled on-site. Fire tender required.</textarea>
+      </div>
+      <button class="btn green" onclick="submitIncident()">Submit &amp; escalate ↑</button>
+      <p style="text-align:center;font-size:11px;color:var(--muted);font-weight:600;margin-top:10px">
+        Instant alert → Cluster Officer (Jagraon) + District Head (Ludhiana)</p>
+    </div></div>
+  </section>
+
+  <!-- ============ INCIDENT LOG ============ -->
+  <section class="screen" id="scr-incidents">
+    <div class="apphead">
+      <div class="back" onclick="goHome()">←</div>
+      <div class="t">
+        <div class="mod">Escalation matrix</div>
+        <h2>Incident log</h2>
+        <div class="sub">Jul 2026 · 26 incidents</div>
+      </div>
+      <div class="bell" onclick="go('scr-alerts')">🔔<span class="dot"></span></div>
+    </div>
+    <div class="scroll"><div class="pad">
+      <div class="seg" style="margin-bottom:14px">
+        <button class="on">All (26)</button><button>Open (5)</button><button>Escalated (8)</button><button>Closed (13)</button>
+      </div>
+      <div class="card inc-full" onclick="go('scr-detail')">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-weight:700;font-size:12px;color:var(--muted)">AS-2026-0142</span><span class="chip ack">Escalated · L2</span>
+        </div>
+        <div style="font-weight:700;font-size:14.5px;margin:6px 0 2px">🔥 Residue burning · 2.5 acre · High</div>
+        <div style="font-size:11.5px;color:var(--muted);font-weight:600">Kaunke Kalan · Khasra 214/2 · Today 11:20 · 🛰️ matched</div>
+        <div style="font-size:11px;font-weight:700;color:#A07E22;margin-top:3px">🚜 Reason: Baler not available</div>
+        <div class="mini-steps"><i class="d on"></i><i class="l on"></i><i class="d on"></i><i class="l"></i><i class="d"></i>
+          <span>Reported → Cluster ack → Action</span></div>
+      </div>
+      <div class="card inc-full" onclick="go('scr-detail')">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-weight:700;font-size:12px;color:var(--muted)">AS-2026-0141</span><span class="chip new">Action: No</span>
+        </div>
+        <div style="font-weight:700;font-size:14.5px;margin:6px 0 2px">🔥 Residue burning · 1.2 acre · Medium</div>
+        <div style="font-size:11.5px;color:var(--muted);font-weight:600">Kaunke Kalan · Khasra 51 · Yesterday 16:05</div>
+        <div style="font-size:11px;font-weight:700;color:#B4552F;margin-top:3px">🚜 Reason: Fired despite machinery available in village</div>
+        <div class="mini-steps"><i class="d on"></i><i class="l on"></i><i class="d on"></i><i class="l"></i><i class="d"></i>
+          <span>Awaiting field action · 22 h open</span></div>
+      </div>
+      <div class="card inc-full" onclick="go('scr-detail')">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-weight:700;font-size:12px;color:var(--muted)">AS-2026-0139</span><span class="chip done">Closed · Action: Yes</span>
+        </div>
+        <div style="font-weight:700;font-size:14.5px;margin:6px 0 2px">✅ Burning stopped · challan issued</div>
+        <div style="font-size:11.5px;color:var(--muted);font-weight:600">Akhara · Khasra 88 · 18 Jul 14:30</div>
+        <div class="mini-steps"><i class="d on"></i><i class="l on"></i><i class="d on"></i><i class="l on"></i><i class="d on"></i>
+          <span>Closed by District Head in 6 h</span></div>
+      </div>
+      <div class="card inc-full">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-weight:700;font-size:12px;color:var(--muted)">AS-2026-0137</span><span class="chip sat">🛰️ False alarm</span>
+        </div>
+        <div style="font-weight:700;font-size:14.5px;margin:6px 0 2px">Satellite alert not verified on ground</div>
+        <div style="font-size:11.5px;color:var(--muted);font-weight:600">Akhara · 17 Jul · brick-kiln smoke</div>
+      </div>
+    </div></div>
+    <div class="tabbar" data-nav></div>
+  </section>
+
+  <!-- ============ INCIDENT DETAIL ============ -->
+  <section class="screen" id="scr-detail">
+    <div class="apphead">
+      <div class="back" onclick="go('scr-incidents')">←</div>
+      <div class="t">
+        <div class="mod">Incident AS-2026-0142</div>
+        <h2>Residue burning · High</h2>
+        <div class="sub">Kaunke Kalan · Jagraon cluster</div>
+      </div>
+      <div class="bell" onclick="go('scr-chat')">💬</div>
+    </div>
+    <div class="scroll"><div class="pad">
+      <div class="card" style="padding:0;overflow:hidden">
+        <svg viewBox="0 0 358 130" style="display:block;width:100%">
+          <rect width="358" height="130" fill="#E7EFE3"/>
+          <path d="M0 40 Q90 20 180 44 T358 36" stroke="#CBD9C4" stroke-width="10" fill="none"/>
+          <path d="M40 130 Q80 70 150 90 T330 60" stroke="#fff" stroke-width="6" fill="none"/>
+          <rect x="150" y="30" width="90" height="60" fill="#F0E3B8" stroke="#D9C98F" stroke-width="2" rx="4"/>
+          <circle cx="195" cy="60" r="16" fill="#E4572E" opacity=".25"/>
+          <circle cx="195" cy="60" r="8" fill="#E4572E"/>
+          <text x="195" y="112" text-anchor="middle" font-size="10" font-weight="700" fill="#6C756F" font-family="Quicksand">Khasra 214/2 · 30.8712°N 75.4735°E</text>
+        </svg>
+        <div style="display:flex;gap:8px;padding:12px 14px;flex-wrap:wrap">
+          <span class="chip new">🔥 Active fire</span><span class="chip sat">🛰️ RS matched</span>
+          <span class="chip ack">2.5 acre</span><span class="chip done">Photos ×2</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px;display:flex;gap:12px;align-items:center;background:var(--amber-soft);box-shadow:none">
+        <div style="width:42px;height:42px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none">🚜</div>
+        <div style="flex:1">
+          <div style="font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#A07E22">Reason of fire event</div>
+          <div style="font-weight:700;font-size:13.5px;color:#6E5306;margin-top:2px">Baler not available in village</div>
+          <div style="font-size:11px;font-weight:600;color:#A07E22;margin-top:2px">Nearest baler: Sidhwan Bet CHC · 9 km · flagged to machinery cell</div>
+        </div>
+      </div>
+
+      <div class="sect">Escalation timeline</div>
+      <div class="card">
+        <div class="tl">
+          <div class="tstep done">
+            <div class="tdot">✓</div>
+            <div><b>Reported by Nodal Officer</b><small>Gurpreet Singh · Today 11:24 AM · photos + GPS</small></div>
+          </div>
+          <div class="tstep done">
+            <div class="tdot">✓</div>
+            <div><b>Cluster Officer notified &amp; acknowledged</b><small>Harjit Kaur, Jagraon · 11:26 AM · SMS + push</small></div>
+          </div>
+          <div class="tstep done">
+            <div class="tdot">✓</div>
+            <div><b>District Head notified</b><small>DC Office, Ludhiana · 11:26 AM · on live dashboard</small></div>
+          </div>
+          <div class="tstep now">
+            <div class="tdot">…</div>
+            <div><b>Field action in progress</b><small>Fire tender dispatched · patwari assigned · ETA 25 min</small></div>
+          </div>
+          <div class="tstep">
+            <div class="tdot"></div>
+            <div><b>Closure &amp; action report</b><small>Action taken Y/N + challan / counselling record</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sect">Update action status</div>
+      <div class="card">
+        <div class="seg" style="margin-bottom:12px">
+          <button class="on">Action taken: Yes</button><button>No</button>
+        </div>
+        <div class="field" style="margin-bottom:12px">
+          <label>Action detail</label>
+          <select><option>Fire extinguished + farmer counselled</option><option>Challan issued u/s 39, Air Act</option><option>Referred to police</option></select>
+        </div>
+        <button class="btn green">Save &amp; notify hierarchy</button>
+      </div>
+      <button class="btn ghost" style="margin-top:12px" onclick="go('scr-chat')">💬 Discuss with Cluster / District</button>
+    </div></div>
+  </section>
+
+  <!-- ============ CLUSTER DASHBOARD ============ -->
+  <section class="screen" id="scr-cluster">
+    <div class="apphead">
+      <div class="av" style="background:#fff">HK</div>
+      <div class="t">
+        <div class="mod">Agri Saarthi · Cluster Officer</div>
+        <h2>Jagraon Cluster</h2>
+        <div class="sub">6 Nodal Officers · 11 villages</div>
+      </div>
+      <div class="bell" onclick="go('scr-alerts')">🔔<span class="dot"></span></div>
+    </div>
+    <div class="scroll"><div class="pad">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <div class="card" style="padding:13px 12px">
+          <div style="font-size:18px">🛰️</div>
+          <div style="font-size:23px;font-weight:700;margin-top:2px">58</div>
+          <div style="font-size:10px;font-weight:700;color:var(--muted);line-height:1.3">Remote sensing incidents</div>
+        </div>
+        <div class="card" style="padding:13px 12px">
+          <div style="font-size:18px">📍</div>
+          <div style="font-size:23px;font-weight:700;margin-top:2px">51</div>
+          <div style="font-size:10px;font-weight:700;color:var(--muted);line-height:1.3">Reported by Nodal Officers</div>
+        </div>
+        <div class="card" style="padding:13px 12px;background:var(--green-900);color:#fff">
+          <div style="font-size:18px">⚡</div>
+          <div style="font-size:23px;font-weight:700;margin-top:2px">42<span style="font-size:12px;color:#BFD8C9">/51</span></div>
+          <div style="font-size:10px;font-weight:700;color:#BFD8C9;line-height:1.3">Action: Yes (82%)</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px;background:var(--fire-soft);box-shadow:none;display:flex;gap:10px;align-items:center">
+        <span style="font-size:22px">🚨</span>
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:13px;color:var(--fire)">3 incidents open &gt; 12 hrs — no action</div>
+          <div style="font-size:11px;font-weight:600;color:#B4552F">Kaunke Kalan (2), Sidhwan Bet (1) · auto-escalates to District at 24 h</div>
+        </div>
+        <button class="btn sm green" onclick="go('scr-detail')">Review</button>
+      </div>
+
+      <div class="sect">Village-wise · today</div>
+      <div class="card" style="padding:8px 14px">
+        <div class="vrow vhead"><span>Village / Nodal Officer</span><span>🛰️</span><span>📍</span><span>Action</span></div>
+        <div class="vrow" onclick="go('scr-detail')"><span><b>Kaunke Kalan</b><small>Gurpreet S.</small></span><span>5</span><span>4</span><span class="chip new">2 No</span></div>
+        <div class="vrow" onclick="go('scr-detail')"><span><b>Akhara</b><small>Gurpreet S.</small></span><span>2</span><span>2</span><span class="chip done">Yes</span></div>
+        <div class="vrow"><span><b>Sidhwan Bet</b><small>Rajwinder K.</small></span><span>4</span><span>3</span><span class="chip ack">1 open</span></div>
+        <div class="vrow"><span><b>Lakha</b><small>Baldev S.</small></span><span>1</span><span>1</span><span class="chip done">Yes</span></div>
+        <div class="vrow"><span><b>Manuke</b><small>Simran K.</small></span><span>0</span><span>0</span><span class="chip done">Clear</span></div>
+        <div class="vrow" style="border-bottom:none"><span><b>Galib Kalan</b><small>Jaspal S.</small></span><span>2</span><span>1</span><span class="chip ack">Verify</span></div>
+      </div>
+
+      <div class="sect">Reason of fire events · this month</div>
+      <div class="card">
+        <div class="rbar"><span>Machine not available to farmer</span><i style="width:64%;background:var(--fire)"></i><b>18</b></div>
+        <div class="rbar"><span>Fired despite machinery in village</span><i style="width:46%;background:#E3A008"></i><b>13</b></div>
+        <div class="rbar"><span>Baler not available</span><i style="width:39%;background:#E3A008"></i><b>11</b></div>
+        <div class="rbar"><span>Booking window missed</span><i style="width:18%;background:#98A09B"></i><b>5</b></div>
+        <div class="rbar" style="margin-bottom:0"><span>Labour shortage / short window</span><i style="width:14%;background:#98A09B"></i><b>4</b></div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;font-weight:700;color:var(--green-700)">💡 63% of events are machinery-linked → route baler &amp; Super Seeder demand to CHC Jagraon</div>
+      </div>
+
+      <div class="sect">7-day burning trend</div>
+      <div class="card">
+        <svg viewBox="0 0 330 110" style="width:100%;display:block">
+          <g font-family="Quicksand" font-size="9" font-weight="700" fill="#98A09B" text-anchor="middle">
+            <rect x="12"  y="60" width="26" height="34" rx="6" fill="#E4572E" opacity=".85"/><text x="25" y="106">14 J</text>
+            <rect x="58"  y="46" width="26" height="48" rx="6" fill="#E4572E" opacity=".85"/><text x="71" y="106">15 J</text>
+            <rect x="104" y="66" width="26" height="28" rx="6" fill="#E4572E" opacity=".85"/><text x="117" y="106">16 J</text>
+            <rect x="150" y="30" width="26" height="64" rx="6" fill="#E4572E"/><text x="163" y="106">17 J</text>
+            <rect x="196" y="52" width="26" height="42" rx="6" fill="#E4572E" opacity=".85"/><text x="209" y="106">18 J</text>
+            <rect x="242" y="70" width="26" height="24" rx="6" fill="#E4572E" opacity=".85"/><text x="255" y="106">19 J</text>
+            <rect x="288" y="58" width="26" height="36" rx="6" fill="#FFD117"/><text x="301" y="106">Today</text>
+          </g>
+          <text x="163" y="20" text-anchor="middle" font-family="Quicksand" font-size="10" font-weight="700" fill="#5C665F">Verified incidents · Jagraon cluster</text>
+        </svg>
+      </div>
+      <button class="btn ghost" style="margin-top:14px" onclick="go('scr-chats')">💬 Message Nodal Officers</button>
+    </div></div>
+    <div class="tabbar" data-nav></div>
+  </section>
+
+  <!-- ============ DISTRICT DASHBOARD ============ -->
+  <section class="screen" id="scr-district">
+    <div class="apphead">
+      <div class="av">DL</div>
+      <div class="t">
+        <div class="mod">Agri Saarthi · District Head</div>
+        <h2>Ludhiana District</h2>
+        <div class="sub">5 clusters · 28 Nodal Officers · 46 villages</div>
+      </div>
+      <div class="bell" onclick="go('scr-alerts')">🔔<span class="dot"></span></div>
+    </div>
+    <div class="scroll"><div class="pad">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <div class="card" style="padding:13px 12px">
+          <div style="font-size:18px">🛰️</div>
+          <div style="font-size:23px;font-weight:700;margin-top:2px">212</div>
+          <div style="font-size:10px;font-weight:700;color:var(--muted);line-height:1.3">Remote sensing (season)</div>
+        </div>
+        <div class="card" style="padding:13px 12px">
+          <div style="font-size:18px">📍</div>
+          <div style="font-size:23px;font-weight:700;margin-top:2px">187</div>
+          <div style="font-size:10px;font-weight:700;color:var(--muted);line-height:1.3">Ground-verified reports</div>
+        </div>
+        <div class="card" style="padding:13px 12px;background:var(--green-900);color:#fff">
+          <div style="font-size:18px">⚡</div>
+          <div style="font-size:23px;font-weight:700;margin-top:2px">88<span style="font-size:13px;color:#BFD8C9">%</span></div>
+          <div style="font-size:10px;font-weight:700;color:#BFD8C9;line-height:1.3">Action-taken rate</div>
+        </div>
+      </div>
+
+      <div class="sect">Cluster performance · today</div>
+      <div class="card" style="padding:8px 14px">
+        <div class="vrow vhead"><span>Cluster / Officer</span><span>🛰️</span><span>📍</span><span>Action</span></div>
+        <div class="vrow" onclick="go('scr-cluster')"><span><b>Jagraon</b><small>Harjit Kaur</small></span><span>14</span><span>12</span><span class="chip ack">75%</span></div>
+        <div class="vrow"><span><b>Raikot</b><small>Manpreet S.</small></span><span>9</span><span>9</span><span class="chip done">100%</span></div>
+        <div class="vrow"><span><b>Mullanpur</b><small>Amarjit S.</small></span><span>11</span><span>8</span><span class="chip new">3 gap</span></div>
+        <div class="vrow"><span><b>Khanna</b><small>Navdeep K.</small></span><span>6</span><span>6</span><span class="chip done">100%</span></div>
+        <div class="vrow" style="border-bottom:none"><span><b>Samrala</b><small>Kuldeep S.</small></span><span>4</span><span>3</span><span class="chip ack">1 open</span></div>
+      </div>
+
+      <div class="card" style="margin-top:12px;background:var(--amber-soft);box-shadow:none;display:flex;gap:10px;align-items:center">
+        <span style="font-size:22px">📊</span>
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:13px;color:#8A6403">Verification gap: 25 satellite alerts unconfirmed</div>
+          <div style="font-size:11px;font-weight:600;color:#A07E22">Largest gap in Mullanpur — nudge cluster officer</div>
+        </div>
+        <button class="btn sm green" onclick="go('scr-chat')">Nudge</button>
+      </div>
+
+      <div class="sect">Reason of fire events · district (season)</div>
+      <div class="card">
+        <div class="rbar"><span>Machine not available to farmer</span><i style="width:70%;background:var(--fire)"></i><b>68</b></div>
+        <div class="rbar"><span>Baler not available</span><i style="width:52%;background:#E3A008"></i><b>50</b></div>
+        <div class="rbar"><span>Fired despite machinery in village</span><i style="width:40%;background:#E3A008"></i><b>39</b></div>
+        <div class="rbar" style="margin-bottom:0"><span>Other (window / labour / awareness)</span><i style="width:31%;background:#98A09B"></i><b>30</b></div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;font-weight:700;color:var(--green-700)">💡 Baler gap concentrated in Jagraon &amp; Mullanpur — reallocate 4 balers from Khanna CHC</div>
+      </div>
+
+      <div class="sect">Live escalations</div>
+      <div class="card inc-full" onclick="go('scr-detail')">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-weight:700;font-size:12px;color:var(--muted)">AS-2026-0142 · Jagraon</span><span class="chip new">High · L2</span>
+        </div>
+        <div style="font-weight:700;font-size:14px;margin:5px 0 2px">🔥 Kaunke Kalan · 2.5 acre · field action ongoing</div>
+        <div style="font-size:11.5px;color:var(--muted);font-weight:600">Reported 11:24 · fire tender ETA 25 min</div>
+      </div>
+      <div class="card inc-full" onclick="go('scr-detail')">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-weight:700;font-size:12px;color:var(--muted)">AS-2026-0141 · Jagraon</span><span class="chip new">22 h · no action</span>
+        </div>
+        <div style="font-weight:700;font-size:14px;margin:5px 0 2px">🔥 Kaunke Kalan · Khasra 51 · breaching SLA</div>
+        <div style="font-size:11.5px;color:var(--muted);font-weight:600">Auto-escalated to District at 24 h</div>
+      </div>
+    </div></div>
+    <div class="tabbar" data-nav></div>
+  </section>
+
+  <!-- ============ CHAT LIST ============ -->
+  <section class="screen" id="scr-chats">
+    <div class="apphead">
+      <div class="back" onclick="goHome()">←</div>
+      <div class="t">
+        <div class="mod">Hierarchy communication</div>
+        <h2>Chats</h2>
+        <div class="sub">Village ↔ Cluster ↔ District</div>
+      </div>
+    </div>
+    <div class="scroll"><div class="pad">
+      <div class="card" style="padding:6px 14px">
+        <div class="crow" onclick="go('scr-chat')">
+          <div class="cav" style="background:var(--fire-soft)">🔥</div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between"><b style="font-size:13.5px">Incident AS-0142 · war room</b><small class="ct">11:31</small></div>
+            <div class="cprev">Harjit (Cluster): Fire tender dispatched, ETA 25 min…</div>
+          </div>
+          <span class="cbadge">3</span>
+        </div>
+        <div class="crow" onclick="go('scr-chat')">
+          <div class="cav" style="background:var(--green-050)">🏢</div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between"><b style="font-size:13.5px">Harjit Kaur · Cluster Officer</b><small class="ct">10:02</small></div>
+            <div class="cprev">Please verify the two VIIRS alerts before 2 PM</div>
+          </div>
+          <span class="cbadge">1</span>
+        </div>
+        <div class="crow" onclick="go('scr-chat')">
+          <div class="cav" style="background:#E8F0FB">🛡️</div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between"><b style="font-size:13.5px">District Head · Ludhiana</b><small class="ct">Yesterday</small></div>
+            <div class="cprev">Good work on Akhara closure — share challan copy</div>
+          </div>
+        </div>
+        <div class="crow" style="border-bottom:none" onclick="go('scr-chat')">
+          <div class="cav" style="background:var(--amber-soft)">👥</div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between"><b style="font-size:13.5px">Jagraon cluster · all officers</b><small class="ct">Yesterday</small></div>
+            <div class="cprev">Reminder: daily report by 6 PM sharp 🙏</div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tabbar" data-nav></div>
+  </section>
+
+  <!-- ============ CHAT THREAD ============ -->
+  <section class="screen" id="scr-chat">
+    <div class="apphead">
+      <div class="back" onclick="go('scr-chats')">←</div>
+      <div class="t">
+        <div class="mod">🔥 Incident AS-2026-0142</div>
+        <h2>War room · 3 members</h2>
+        <div class="sub">Gurpreet (VNO) · Harjit (Cluster) · District Head</div>
+      </div>
+      <div class="bell" onclick="go('scr-detail')">📄</div>
+    </div>
+    <div class="scroll" style="background:#F1F4EF"><div class="pad" style="display:flex;flex-direction:column;gap:10px">
+      <div class="msg sys">Incident AS-2026-0142 reported · hierarchy auto-added · 11:24 AM</div>
+      <div class="msg them">
+        <div class="who">Gurpreet · Nodal Officer</div>
+        Active burning at Khasra 214/2, approx 2.5 acre. Farmer counselled but fire spreading. Need fire tender. 📍 GPS attached
+        <div class="when">11:25 AM</div>
+      </div>
+      <div class="msg them alt">
+        <div class="who">Harjit Kaur · Cluster Officer</div>
+        Acknowledged. Fire tender dispatched from Jagraon, ETA 25 min. Patwari Sukhdev assigned for challan.
+        <div class="when">11:31 AM</div>
+      </div>
+      <div class="msg me">
+        Noted. Keep photos of extinguishing for closure report. Update action status by 2 PM please.
+        <div class="when">11:34 AM · District Head ✓✓</div>
+      </div>
+      <div class="msg them">
+        <div class="who">Gurpreet · Nodal Officer</div>
+        Sure sir. Will mark <b>Action: Yes</b> with evidence once tender reaches. 🙏
+        <div class="when">11:36 AM</div>
+      </div>
+    </div></div>
+    <div style="flex:none;background:#fff;border-top:1px solid var(--line);padding:10px 12px 24px;display:flex;gap:8px;align-items:center">
+      <div style="width:38px;height:38px;border-radius:50%;background:var(--pill);display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer">📎</div>
+      <input class="in" placeholder="Type a message…" style="flex:1;background:var(--pill);border:none;border-radius:999px;padding:12px 16px;font-family:inherit;font-weight:600;font-size:14px;outline:none">
+      <div style="width:42px;height:42px;border-radius:50%;background:var(--green-900);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer">➤</div>
+    </div>
+  </section>
+
+  <!-- ============ ALERTS ============ -->
+  <section class="screen" id="scr-alerts">
+    <div class="apphead">
+      <div class="back" onclick="goHome()">←</div>
+      <div class="t">
+        <div class="mod">Notifications</div>
+        <h2>Alerts</h2>
+        <div class="sub">Real-time · SMS + push mirrored</div>
+      </div>
+    </div>
+    <div class="scroll"><div class="pad">
+      <div class="sect" style="margin-top:2px">Today</div>
+      <div class="card al" onclick="go('scr-detail')">
+        <div class="cav" style="background:var(--fire-soft)">🚨</div>
+        <div><b>New incident escalated — Kaunke Kalan</b>
+          <small>AS-0142 · High · 2.5 acre · reported by Gurpreet S. · notify chain complete</small>
+          <small class="ct">11:26 AM</small></div>
+      </div>
+      <div class="card al">
+        <div class="cav" style="background:#E8F0FB">🛰️</div>
+        <div><b>2 new satellite fire signatures in your villages</b>
+          <small>VIIRS 13:42 pass · verification due by 6 PM</small>
+          <small class="ct">1:50 PM</small></div>
+      </div>
+      <div class="card al" onclick="go('scr-detail')">
+        <div class="cav" style="background:var(--amber-soft)">⏰</div>
+        <div><b>SLA warning — AS-0141 open 22 hrs, action pending</b>
+          <small>Auto-escalates to District Head at 24 hrs</small>
+          <small class="ct">2:05 PM</small></div>
+      </div>
+      <div class="sect">Yesterday</div>
+      <div class="card al">
+        <div class="cav" style="background:var(--green-050)">✅</div>
+        <div><b>Incident AS-0139 closed — Action: Yes</b>
+          <small>Akhara · challan issued · closed by District Head in 6 h</small>
+          <small class="ct">8:40 PM</small></div>
+      </div>
+      <div class="card al">
+        <div class="cav" style="background:var(--green-050)">📝</div>
+        <div><b>Daily report submitted for both villages</b>
+          <small>Kaunke Kalan &amp; Akhara · on time streak: 12 days 🎉</small>
+          <small class="ct">5:52 PM</small></div>
+      </div>
+    </div></div>
+    <div class="tabbar" data-nav></div>
+  </section>
+
+<style>
+/* rows & lists */
+.row-inc{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ric{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.inc-full{margin-bottom:10px;cursor:pointer}
+.mini-steps{display:flex;align-items:center;gap:4px;margin-top:10px}
+.mini-steps .d{width:9px;height:9px;border-radius:50%;background:#DEE4DC;flex:none}
+.mini-steps .d.on{background:var(--green-700)}
+.mini-steps .l{height:3px;width:16px;border-radius:2px;background:#DEE4DC;flex:none}
+.mini-steps .l.on{background:var(--green-700)}
+.mini-steps span{font-size:10px;font-weight:700;color:var(--muted);margin-left:6px}
+/* timeline */
+.tl{display:flex;flex-direction:column}
+.tstep{display:flex;gap:12px;position:relative;padding-bottom:20px}
+.tstep:last-child{padding-bottom:0}
+.tstep::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:3px;background:#E3E9E1;border-radius:2px}
+.tstep:last-child::before{display:none}
+.tstep .tdot{width:28px;height:28px;border-radius:50%;background:#E3E9E1;color:#9AA69C;font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex:none;z-index:1}
+.tstep.done .tdot{background:var(--green-700);color:#fff}
+.tstep.done::before{background:var(--green-700)}
+.tstep.now .tdot{background:var(--yellow);color:#274236;box-shadow:0 0 0 5px #FFF3C2}
+.tstep b{font-size:13.5px;display:block}
+.tstep small{font-size:11px;color:var(--muted);font-weight:600;display:block;margin-top:2px;line-height:1.4}
+/* village table rows */
+.vrow{display:grid;grid-template-columns:1fr 34px 34px 64px;align-items:center;gap:6px;
+  padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;cursor:pointer}
+.vrow small{display:block;font-size:10.5px;color:var(--muted);font-weight:600}
+.vrow span:nth-child(2),.vrow span:nth-child(3){text-align:center;font-size:13.5px}
+.vrow .chip{justify-self:end}
+.vrow.vhead{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 0;cursor:default}
+.vrow.vhead span:nth-child(2),.vrow.vhead span:nth-child(3){font-size:13px}
+/* chat */
+.crow{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.cav{width:44px;height:44px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.cprev{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.ct{font-size:10.5px;color:var(--muted);font-weight:700}
+.cbadge{background:var(--leaf);color:#fff;font-size:10.5px;font-weight:700;min-width:20px;height:20px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;padding:0 6px;flex:none}
+.msg{max-width:78%;padding:11px 14px;border-radius:18px;font-size:13.5px;font-weight:600;line-height:1.45;
+  background:#fff;box-shadow:0 1px 4px rgba(28,60,45,.08);align-self:flex-start;border-bottom-left-radius:6px}
+.msg .who{font-size:10.5px;font-weight:700;color:var(--green-700);margin-bottom:3px}
+.msg.alt .who{color:#B07E06}
+.msg .when{font-size:9.5px;color:var(--muted);font-weight:700;margin-top:5px;text-align:right}
+.msg.me{align-self:flex-end;background:var(--green-900);color:#fff;border-bottom-left-radius:18px;border-bottom-right-radius:6px}
+.msg.me .when{color:#A9C7B6}
+.msg.sys{align-self:center;background:#E7EDE5;box-shadow:none;color:#6C756F;font-size:10.5px;font-weight:700;
+  border-radius:999px;padding:6px 14px;max-width:92%;text-align:center}
+/* alerts */
+.al{display:flex;gap:12px;margin-bottom:10px;cursor:pointer}
+.al b{font-size:13.5px;display:block}
+.al small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.4}
+/* reason bars */
+.rbar{display:grid;grid-template-columns:1fr 30px;align-items:center;margin-bottom:13px;gap:8px}
+.rbar span{grid-column:1/-1;font-size:11.5px;font-weight:700;color:#5C665F;margin-bottom:4px}
+.rbar i{display:block;height:9px;border-radius:6px}
+.rbar b{font-size:12.5px;text-align:right}
+/* toast */
+.toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);opacity:0;
+  background:#1C2B24;color:#fff;font-size:12.5px;font-weight:700;padding:12px 18px;border-radius:14px;
+  box-shadow:0 10px 24px rgba(0,0,0,.35);transition:.3s;z-index:99;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="toast" id="toast"></div>
+
+</div>
+
+<script>
+let role='vno';
+const homes={vno:'scr-vno',cluster:'scr-cluster',district:'scr-district'};
+const dark=['scr-login'];
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  const el=document.getElementById(id);
+  if(el) el.classList.add('on');
+  document.querySelectorAll('#protoNav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+  document.getElementById('sb').style.color = dark.includes(id) ? '#3A3F3B' : '#fff';
+  buildTabs(id);
+}
+function goHome(){go(homes[role]);}
+function login(){goHome();toast('Logged in as '+({vno:'Village Nodal Officer',cluster:'Cluster Officer',district:'District Head'})[role]);}
+function submitIncident(){
+  toast('🚨 Escalated — Cluster Officer & District Head notified');
+  setTimeout(()=>go('scr-detail'),900);
+}
+function toast(t){
+  const el=document.getElementById('toast');
+  el.textContent=t;el.classList.add('show');
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2600);
+}
+function buildTabs(active){
+  const tabs=[
+    {ic:'🏠',l:'Home',s:homes[role]},
+    {ic:'📋',l:'Incidents',s:'scr-incidents'},
+    {ic:'＋',l:'Report',s:'scr-report',fab:true},
+    {ic:'💬',l:'Chats',s:'scr-chats'},
+    {ic:'🔔',l:'Alerts',s:'scr-alerts'}
+  ];
+  document.querySelectorAll('[data-nav]').forEach(bar=>{
+    bar.innerHTML=tabs.map(t=>
+      `<div class="tab ${t.fab?'fab':''} ${t.s===active?'on':''}" onclick="go('${t.s}')">
+         <div class="ic">${t.ic}</div><span>${t.l}</span></div>`).join('');
+  });
+}
+// role segment on login
+document.getElementById('roleSeg').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#roleSeg button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');role=b.dataset.role;
+});
+// proto nav
+document.getElementById('protoNav').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const s=b.dataset.s;
+  if(s==='scr-cluster')role='cluster';
+  else if(s==='scr-district')role='district';
+  else if(['scr-vno','scr-report','scr-incidents','scr-detail'].includes(s))role='vno';
+  go(s);
+});
+go('scr-login');
+
+</script>
+</body>
+</html>
