@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HP Natural Farming Platform – Mockup Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ================= WALKTHROUGH CHROME (presentation only) ================= -->
+<div class="wt-bar no-print">
+  <span class="wt-badge">MOCKUP</span>
+  <b>Stakeholder Walkthrough</b>
+  <span class="wt-step" id="wtStep">1 / 20</span>
+  <button class="wt-btn" id="wtPrev">◀ Prev</button>
+  <select id="wtSelect" aria-label="Jump to screen"></select>
+  <button class="wt-btn" id="wtNext">Next ▶</button>
+  <span class="grow"></span>
+  <button class="wt-btn on" id="wtNotesBtn">📝 Design notes</button>
+</div>
+<aside class="wt-notes no-print" id="wtNotes">
+  <button class="x" onclick="toggleNotes(false)" aria-label="Close">×</button>
+  <h4 id="wtnTitle">Screen</h4>
+  <div id="wtnBody"></div>
+</aside>
+
+<!-- ======================================================================
+     VIEW 1 : LANDING / LOGIN
+     ====================================================================== -->
+<section class="view" id="v-landing">
+  <div class="landing">
+    <svg class="hills" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M0 330 L160 170 L250 240 L400 90 L520 210 L640 120 L790 260 L930 110 L1080 230 L1220 140 L1440 280 L1440 600 L0 600Z" fill="#B9CFD6"/>
+      <path d="M400 90 L440 130 L415 125 L400 140 L385 122 L362 128Z M930 110 L965 145 L945 140 L930 152 L915 138 L895 142Z M1220 140 L1250 168 L1232 165 L1220 176 L1206 163 L1190 166Z" fill="#fff"/>
+      <path d="M0 400 L200 270 L360 350 L560 240 L760 360 L980 260 L1200 350 L1440 270 L1440 600 L0 600Z" fill="#8FB59A"/>
+      <path d="M0 470 C200 400 380 440 560 410 C760 380 900 450 1100 420 C1260 400 1360 430 1440 410 L1440 600 L0 600Z" fill="#6E9E63"/>
+      <g stroke="#5D8C52" stroke-width="3" fill="none" opacity=".7">
+        <path d="M0 500 C240 450 480 480 720 460 C960 440 1200 480 1440 455"/>
+        <path d="M0 530 C240 485 480 512 720 495 C960 478 1200 512 1440 490"/>
+        <path d="M0 560 C240 520 480 545 720 530 C960 515 1200 545 1440 525"/>
+      </g>
+      <path d="M0 540 C300 510 600 560 900 530 C1150 505 1300 540 1440 520 L1440 600 L0 600Z" fill="#4F7F45"/>
+    </svg>
+
+    <div class="landing-head">
+      <div class="emblem">State<br>Emblem</div>
+      <div class="emblem solid">Dept.<br>Logo</div>
+      <div>
+        <h1 data-hi="कृषि विभाग, हिमाचल प्रदेश सरकार">Department of Agriculture, Government of Himachal Pradesh</h1>
+        <div class="hi">कृषि विभाग, हिमाचल प्रदेश सरकार</div>
+      </div>
+      <span class="grow"></span>
+      <div class="row" style="background:#fff;border-radius:999px;padding:6px 8px 6px 16px;box-shadow:var(--shadow)">
+        <span class="small" style="font-weight:600">Language:</span>
+        <div class="lang-toggle"><button class="on" data-lang="en">English</button><button data-lang="hi">हिंदी</button></div>
+      </div>
+    </div>
+
+    <div class="landing-body">
+      <div>
+        <div class="hero-hi hi">राजीव गाँधी प्राकृतिक खेती<br>खुशहाल किसान योजना</div>
+        <div class="hero-en" data-hi="प्राकृतिक खेती किसान पोर्टल">Natural Farming<br>Farmer Portal</div>
+        <div class="hero-tag" data-hi="रसायन मुक्त खेती, समृद्ध किसान">Chemical-free farming · Traceable produce · Prosperous farmers</div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>1,84,320</b><span>Registered Farmers</span></div>
+          <div class="hero-stat"><b>72,450 ha</b><span>Area under NF</span></div>
+          <div class="hero-stat"><b>412</b><span>FPOs &amp; Co-ops</span></div>
+          <div class="hero-stat"><b>₹ 38.6 Cr</b><span>NF produce traded</span></div>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <div class="seg" id="loginTabs">
+          <button class="on" data-t="farmer">Farmer / FPO /<br>Co-op / Other</button>
+          <button data-t="dept">Department<br>User</button>
+          <button data-t="track">Track<br>Application</button>
+        </div>
+
+        <!-- Farmer login -->
+        <div id="lt-farmer">
+          <label class="lbl">Login using</label>
+          <div class="seg sm" id="authType">
+            <button class="on" data-a="agri">Agristack Farmer ID</button>
+            <button data-a="aadhaar">Aadhaar</button>
+            <button data-a="mobile">Mobile No.</button>
+          </div>
+          <label class="lbl" id="idLabel">Enter Agristack Farmer ID</label>
+          <div class="row">
+            <input class="pill-input" id="loginId" placeholder="e.g. HP1234567890" maxlength="12">
+            <button class="btn btn-outline" id="sendOtp" style="white-space:nowrap">Send OTP</button>
+          </div>
+          <div id="loginMsg"></div>
+          <label class="lbl">Enter OTP</label>
+          <input class="pill-input" id="otp" placeholder="Enter 6-digit OTP" maxlength="6" disabled>
+          <button class="btn btn-soft btn-block mt16" id="loginSubmit" disabled>Submit</button>
+          <p class="small" style="text-align:center;margin:14px 0 0">New user? <a href="#" onclick="go('register');return false"><b>Register here / यहाँ पंजीकरण करें</b></a></p>
+          <div class="demo-hint"><b>Demo data:</b> Registered → Farmer ID <code>HP1234567890</code>, Aadhaar <code>123412341234</code>, Mobile <code>9876543210</code>. Any other valid number shows the <i>"not registered"</i> path. OTP: any 6 digits.</div>
+        </div>
+
+        <!-- Department login -->
+        <div id="lt-dept" class="hidden">
+          <button class="btn btn-outline btn-block mt16" style="text-transform:none;letter-spacing:0" onclick="go('a-dash')">🔐 Login with Him Access (SSO)</button>
+          <div class="row mt12 small muted" style="justify-content:center">— or —</div>
+          <label class="lbl">Role / Office level</label>
+          <select class="pill-input" id="deptRole">
+            <option>Block Technology Manager (BTM) – Block</option>
+            <option>Project Director ATMA – District</option>
+            <option>State Project Implementation Unit (SPIU)</option>
+            <option>System Administrator</option>
+          </select>
+          <label class="lbl">Employee ID</label>
+          <input class="pill-input" placeholder="e.g. HPAGR-MND-0142" value="HPAGR-MND-0142">
+          <label class="lbl">Password</label>
+          <input class="pill-input" type="password" value="demodemo">
+          <button class="btn btn-primary btn-block mt16" onclick="go('a-dash')">Login</button>
+          <div class="demo-hint">Department access is <b>block-wise &amp; role-based</b>. Any value logs into the admin console (demo).</div>
+        </div>
+
+        <!-- Track -->
+        <div id="lt-track" class="hidden">
+          <label class="lbl">Application / Grievance number</label>
+          <div class="row"><input class="pill-input" id="trackNo" value="NF/MND/2026/004812"><button class="btn btn-primary" onclick="showTrack()">Track</button></div>
+          <div id="trackOut"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     VIEW 2 : REGISTRATION
+     ====================================================================== -->
+<section class="view hidden" id="v-register">
+  <header class="gov-head">
+    <div class="emblem">State<br>Emblem</div><div class="emblem solid">Dept.<br>Logo</div>
+    <div class="gov-title"><h1>Natural Farming Farmer Portal</h1><div class="hi">प्राकृतिक खेती किसान पोर्टल · कृषि विभाग, हिमाचल प्रदेश</div></div>
+    <span class="grow"></span>
+    <div class="lang-toggle"><button class="on" data-lang="en">EN</button><button data-lang="hi">हिं</button></div>
+    <button class="btn btn-ghost btn-sm" onclick="go('landing')">← Back to Login</button>
+  </header>
+  <div class="content" style="margin:0 auto">
+    <div class="page-head">
+      <div><h2 data-hi="पंजीकरण फॉर्म">Stakeholder Registration Form</h2><div class="hi">हितधारक पंजीकरण फॉर्म · Fields marked <span style="color:var(--bad)">*</span> are mandatory</div></div>
+      <div class="row small muted">💾 Draft auto-saved <b id="draftTime">just now</b></div>
+    </div>
+
+    <div class="stepper" id="regStepper">
+      <div class="st cur" data-s="1"><span class="n">1</span>Role &amp; Identity</div>
+      <div class="st" data-s="2"><span class="n">2</span>Basic Details</div>
+      <div class="st" data-s="3"><span class="n">3</span>Land Details</div>
+      <div class="st" data-s="4"><span class="n">4</span>Natural Farming</div>
+      <div class="st" data-s="5"><span class="n">5</span>Bank &amp; Documents</div>
+      <div class="st" data-s="6"><span class="n">6</span>Consent &amp; Submit</div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="rstep" data-s="1">
+      <div class="sec">
+        <div class="sec-h"><span>Select Stakeholder Type <span class="hi">(हितधारक का प्रकार)</span></span></div>
+        <div class="sec-b">
+          <div class="roles" id="roles">
+            <button class="role on" data-r="farmer"><span class="e">👨‍🌾</span><b>Individual Farmer</b><span>किसान · own / leased land</span></button>
+            <button class="role" data-r="fpo"><span class="e">🤝</span><b>FPO / FPC</b><span>Farmer Producer Organisation</span></button>
+            <button class="role" data-r="coop"><span class="e">🏛️</span><b>Cooperative Society</b><span>Registered under HP Co-op Act</span></button>
+            <button class="role" data-r="other"><span class="e">🧺</span><b>Other Stakeholder</b><span>SHG · Buyer · NGO · Input centre</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec" id="idSec">
+        <div class="sec-h"><span>Identity Verification <span class="hi">(पहचान सत्यापन)</span></span><span class="chip">Agristack integrated</span></div>
+        <div class="sec-b">
+          <div class="grid g3">
+            <div class="f span2"><label>Agristack Farmer ID (एग्रीस्टैक किसान आईडी)</label><input id="regFid" value="HP1234567890" maxlength="12"></div>
+            <div class="row"><button class="btn btn-primary" id="fetchAgri">⤓ Fetch details from Agristack</button></div>
+          </div>
+          <label class="chk mt8"><input type="checkbox" id="noFid"> I do not have an Agristack Farmer ID (मेरे पास किसान आईडी नहीं है)</label>
+          <div id="fidMsg"></div>
+        </div>
+      </div>
+
+      <div class="sec hidden" id="orgSec">
+        <div class="sec-h"><span>Organisation Details <span class="hi">(संगठन विवरण)</span></span></div>
+        <div class="sec-b">
+          <div class="grid g3">
+            <div class="f"><label>Organisation Name <span class="req">*</span></label><input placeholder="e.g. Karsog Prakritik Kisan FPC Ltd."></div>
+            <div class="f"><label>Registration Type <span class="req">*</span></label><select><option>Producer Company (Companies Act)</option><option>Co-operative Society (HP Co-op Act 1968)</option><option>Society (Registration Act)</option><option>SHG / Trust</option></select></div>
+            <div class="f"><label>Registration / CIN No. <span class="req">*</span></label><input placeholder="U01400HP2021PTC00xxxx"></div>
+            <div class="f"><label>Date of Registration</label><input type="date"></div>
+            <div class="f"><label>Promoting Agency</label><select><option>NABARD</option><option>SFAC</option><option>NCDC</option><option>ATMA / State Dept.</option><option>Other</option></select></div>
+            <div class="f"><label>No. of Member Farmers</label><input type="number" placeholder="e.g. 350"></div>
+            <div class="f"><label>GSTIN</label><input placeholder="Optional"></div>
+            <div class="f span2"><label>Registered Office Address</label><input placeholder="Village, Block, District"></div>
+          </div>
+          <h4 class="mt24" style="color:var(--primary-700)">President / Chairperson (अध्यक्ष)</h4>
+          <div class="grid g4 mt8">
+            <div class="f"><label>Agristack Farmer ID</label><input value="HP2233445566"></div>
+            <div class="f"><label>Full Name <span class="req">*</span></label><input value="Smt. Kamla Devi"></div>
+            <div class="f"><label>Mobile <span class="req">*</span></label><input value="98160xxxxx"></div>
+            <div class="f"><label>Designation</label><select><option>President</option><option>Chairperson</option><option>CEO</option><option>Secretary</option></select></div>
+          </div>
+          <div class="row between mt24"><h4 style="color:var(--primary-700)">Board / Member Farmers (सदस्य)</h4><button class="btn btn-outline btn-sm" id="addMember">+ Add member</button></div>
+          <div class="tbl-wrap mt8"><table><thead><tr><th>#</th><th>Farmer ID</th><th>Name</th><th>Village</th><th>Role</th><th>NF Area (bigha)</th><th>Status</th><th></th></tr></thead><tbody id="memberRows"></tbody></table></div>
+          <p class="tiny muted mt8">Members are verified individually against Agristack; unverified members are flagged and can complete registration later via SMS link.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="rstep hidden" data-s="2">
+      <div class="sec">
+        <div class="sec-h"><span>Basic Details <span class="hi">(मूल विवरण)</span></span><span class="chip" id="autoChip">Manual entry</span></div>
+        <div class="sec-b grid g3">
+          <div class="f" data-auto="Ram Lal Thakur"><label>Full Name (किसान का पूरा नाम) <span class="req">*</span></label><input placeholder="Enter full name"></div>
+          <div class="f" data-auto="राम लाल ठाकुर"><label>Full Name in Hindi (हिंदी में नाम)</label><input placeholder="Auto-transliterated — edit if needed" class="hi"></div>
+          <div class="f" data-auto="Sh. Bhagat Ram"><label>Father / Husband Name <span class="req">*</span></label><input placeholder="Enter father / husband name"></div>
+          <div class="f" data-auto="Male"><label>Gender <span class="req">*</span></label><select><option value="">Select</option><option>Male</option><option>Female</option><option>Transgender</option></select></div>
+          <div class="f" data-auto="1978-04-12"><label>Date of Birth <span class="req">*</span></label><input type="date"></div>
+          <div class="f" data-auto="General"><label>Social Category <span class="req">*</span></label><select><option value="">Select</option><option>General</option><option>SC</option><option>ST</option><option>OBC</option></select></div>
+          <div class="f dis"><label>Registered Mobile (मोबाइल नंबर) <span class="req">*</span></label><input value="9876543210" disabled></div>
+          <div class="f"><label>Alternate Mobile / WhatsApp</label><input placeholder="Optional"></div>
+          <div class="f"><label>Email</label><input placeholder="Optional"></div>
+          <div class="f" data-auto="XXXX XXXX 1234"><label>Aadhaar (masked) <span class="req">*</span></label><input placeholder="XXXX XXXX ____"></div>
+          <div class="f" data-auto="Small (1–2 ha)"><label>Farmer Category</label><select><option value="">Select</option><option>Marginal (&lt;1 ha)</option><option>Small (1–2 ha)</option><option>Semi-medium (2–4 ha)</option><option>Medium / Large (&gt;4 ha)</option></select></div>
+          <div class="f"><label>Preferred Language for SMS</label><select><option>हिंदी</option><option>English</option></select></div>
+          <div class="f span3" data-auto="VPO Pangna, Tehsil Karsog, Distt. Mandi, HP – 175046"><label>Full Address (पूरा पता) <span class="req">*</span></label><textarea placeholder="Enter complete home / farm address"></textarea></div>
+          <div class="f span3" data-auto="गाँव व डाकघर पांगणा, तहसील करसोग, जिला मंडी, हि.प्र. – 175046"><label>Full Address in Hindi (हिंदी में पता)</label><textarea class="hi" placeholder="Auto-transliterated — edit if needed"></textarea></div>
+          <div class="f"><label>Passport Photo (JPG/PNG ≤ 200KB)</label><input type="file"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="rstep hidden" data-s="3">
+      <div class="sec">
+        <div class="sec-h"><span>Land Details <span class="hi">(भूमि विवरण – अनिवार्य)</span></span><span class="chip">HP Revenue masters</span></div>
+        <div class="sec-b grid g3">
+          <div class="f"><label>District (ज़िला) <span class="req">*</span></label><select id="selDist"></select></div>
+          <div class="f"><label>Tehsil (तहसील) <span class="req">*</span></label><select id="selTeh"><option>Select district first</option></select></div>
+          <div class="f"><label>Development Block (विकास खंड) <span class="req">*</span></label><select id="selBlock"><option>Select district first</option></select></div>
+          <div class="f"><label>Gram Panchayat (ग्राम पंचायत) <span class="req">*</span></label><select id="selGP"><option>Select block first</option></select></div>
+          <div class="f" data-auto="Pangna"><label>Village / Mauza (गाँव / मौजा) <span class="req">*</span></label><input placeholder="Enter village"></div>
+          <div class="f" data-auto="175046"><label>PIN Code</label><input placeholder="6 digits"></div>
+        </div>
+        <div class="sec-b" style="padding-top:0">
+          <div class="row between"><h4 style="color:var(--primary-700)">Land Parcels (Jamabandi) <span class="hi muted small">(खसरा विवरण)</span></h4><button class="btn btn-outline btn-sm" onclick="addParcel()">+ Add parcel</button></div>
+          <div class="tbl-wrap mt8"><table><thead><tr><th>Khewat No.</th><th>Khatauni No.</th><th>Khasra No.</th><th class="num">Area</th><th>Unit</th><th>Ownership</th><th>Land type</th><th>Geo-tag</th></tr></thead><tbody id="parcelRows"></tbody></table></div>
+          <div class="grid g3 mt16">
+            <div class="f"><label>Total Land Holding <span class="req">*</span></label><input id="totLand" value="" placeholder="e.g. 12.5"></div>
+            <div class="f"><label>Unit</label><select><option>Bigha</option><option>Kanal</option><option>Hectare</option></select><span class="help">1 ha ≈ 12.5 bigha (HP) — auto-converted</span></div>
+            <div class="row"><button class="btn btn-outline" onclick="toast('📍 Location captured: 31.3507° N, 77.3489° E (±6 m)')">📍 Capture farm location</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="rstep hidden" data-s="4">
+      <div class="sec">
+        <div class="sec-h"><span>Natural Farming Details <span class="hi">(प्राकृतिक खेती विवरण)</span></span><span class="chip">All NF commodities</span></div>
+        <div class="sec-b grid g3">
+          <div class="f"><label>Area under Natural Farming <span class="req">*</span></label><input placeholder="e.g. 6.0 bigha"></div>
+          <div class="f"><label>Year of adopting NF</label><select><option>2018</option><option>2019</option><option>2020</option><option selected>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select></div>
+          <div class="f"><label>Farming Method (खेती का तरीका) <span class="req">*</span></label><select><option>Fully Natural Farming</option><option>Transitional (Chemical → NF)</option><option>Partial NF (part of holding)</option><option>NF with Inter-/Multi-cropping</option></select></div>
+          <div class="f"><label>Irrigation Source (सिंचाई का साधन) <span class="req">*</span></label><select><option>Rain-fed</option><option>Kuhl (traditional channel)</option><option>Lift Irrigation Scheme</option><option>Tube-well / Bore-well</option><option>Water tank / Pond</option><option>Natural spring / Khad</option><option>Drip / Sprinkler</option></select></div>
+          <div class="f"><label>NF Training Attended</label><select><option>Yes – 6-day PK3Y training</option><option>Yes – 2-day awareness camp</option><option>No</option></select></div>
+          <div class="f"><label>CETARA-NF Certification Status</label><select><option>Not yet assessed</option><option>Transitional</option><option>Certified Natural Farmer</option></select></div>
+          <div class="f"><label>Desi Cows owned</label><input type="number" value="2"></div>
+          <div class="f"><label>Breed</label><select><option>Pahari (HP local)</option><option>Sahiwal</option><option>Red Sindhi</option><option>Gir</option><option>Tharparkar</option></select></div>
+          <div class="f"><label>Cow-shed floor lined?</label><select><option>Yes</option><option>No</option></select></div>
+          <div class="span3">
+            <label class="small" style="font-weight:600;color:var(--ink-2)">NF inputs prepared / used (प्रयुक्त आदान)</label>
+            <div class="chips mt8" data-multi>
+              <span class="chip-o on">Beejamrit</span><span class="chip-o on">Jeevamrit</span><span class="chip-o on">Ghanjeevamrit</span><span class="chip-o">Achhadan (Mulching)</span><span class="chip-o">Whapasa</span><span class="chip-o">Agniastra</span><span class="chip-o">Brahmastra</span><span class="chip-o">Neemastra</span><span class="chip-o">Dashparni Ark</span><span class="chip-o">Sapt-dhanyankur</span>
+            </div>
+          </div>
+        </div>
+        <div class="sec-b" style="padding-top:0">
+          <div class="row between"><h4 style="color:var(--primary-700)">Crops / Commodities under NF <span class="hi muted small">(फसल विवरण)</span></h4><button class="btn btn-outline btn-sm" onclick="addCrop()">+ Add crop</button></div>
+          <div class="tbl-wrap mt8"><table><thead><tr><th>Season</th><th>Commodity</th><th>Variety</th><th class="num">Area (bigha)</th><th>Sowing date</th><th>Expected harvest</th><th class="num">Exp. yield (qtl)</th><th class="num">To sell (qtl)</th></tr></thead><tbody id="cropRows"></tbody></table></div>
+          <div class="grid g3 mt16">
+            <div class="f"><label>Storage Availability</label><select><option>Own storage (home)</option><option>Community / FPO store</option><option>Cold store</option><option>None</option></select></div>
+            <div class="f"><label>Previous Year's Buyer</label><select><option>Local market / Mandi</option><option>FPO</option><option>Direct to consumer / NF Haat</option><option>Private trader</option><option>None</option></select></div>
+            <div class="f"><label>Interested in E-Auction?</label><select><option>Yes</option><option>No</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="rstep hidden" data-s="5">
+      <div class="sec">
+        <div class="sec-h"><span>Bank Details for DBT <span class="hi">(बैंक विवरण)</span></span><span class="chip">PFMS validated</span></div>
+        <div class="sec-b grid g3">
+          <div class="f" data-auto="Ram Lal Thakur"><label>Account Holder Name <span class="req">*</span></label><input></div>
+          <div class="f"><label>IFSC <span class="req">*</span></label><input id="ifsc" placeholder="e.g. SBIN0001234"></div>
+          <div class="f dis"><label>Bank / Branch</label><input id="bankName" placeholder="Auto from IFSC" disabled></div>
+          <div class="f"><label>Account Number <span class="req">*</span></label><input placeholder="Enter account number"></div>
+          <div class="f"><label>Re-enter Account Number <span class="req">*</span></label><input placeholder="Confirm account number"></div>
+          <div class="row"><span class="badge b-info">Aadhaar-seeded check on submit</span></div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><span>Document Upload <span class="hi">(दस्तावेज़)</span></span><span class="chip">PDF/JPG ≤ 2 MB</span></div>
+        <div class="sec-b" id="docUploads"></div>
+      </div>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="rstep hidden" data-s="6">
+      <div class="sec">
+        <div class="sec-h"><span>Consent (DPDP Act, 2023) <span class="hi">(सहमति)</span></span><span class="chip">Purpose-specific</span></div>
+        <div class="sec-b">
+          <p class="small muted" style="margin-top:0">Your personal data will be processed only for the purposes you select. You can withdraw consent any time from <b>My Consents</b>. Withdrawal does not affect processing done before withdrawal.</p>
+          <label class="chk"><input type="checkbox" checked disabled> <span><b>Registration &amp; scheme eligibility</b> (mandatory) – identity, land &amp; bank data to verify eligibility under PK3Y.</span></label>
+          <label class="chk"><input type="checkbox" checked> <span><b>Blockchain record</b> – anchor a hash of my verified profile &amp; certificate on the permissioned blockchain for tamper-proof verification.</span></label>
+          <label class="chk"><input type="checkbox" checked> <span><b>Smart Card issuance</b> – use my photo &amp; identity for a QR-enabled Smart Card.</span></label>
+          <label class="chk"><input type="checkbox"> <span><b>Share with buyers</b> – show my name, village &amp; produce to verified buyers / e-auction participants.</span></label>
+          <label class="chk"><input type="checkbox" checked> <span><b>Advisories</b> – SMS / WhatsApp on weather, NF practices &amp; schemes.</span></label>
+          <label class="chk"><input type="checkbox"> <span><b>Research (anonymised)</b> – use aggregated data for policy research by the Department.</span></label>
+          <div class="alert alert-info"><span class="ic">ℹ️</span><span>Consent will be captured via <b>OTP on 98765xxxxx</b> and recorded with timestamp, channel &amp; notice version (v2.1).</span></div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><span>Declaration <span class="hi">(घोषणा)</span></span></div>
+        <div class="sec-b">
+          <label class="chk"><input type="checkbox" id="declare"> <span>I declare that the information furnished is true. I am practising / willing to practise natural farming without chemical fertilisers &amp; pesticides on the declared area. मैं घोषणा करता/करती हूँ कि दी गई जानकारी सत्य है।</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="row between">
+      <button class="btn btn-outline" id="regBack">← Back</button>
+      <div class="row"><button class="btn btn-ghost" onclick="toast('💾 Draft saved. Resume anytime with your mobile number.')">Save Draft</button><button class="btn btn-primary" id="regNext">Save &amp; Next →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     VIEW 3 : FARMER APP
+     ====================================================================== -->
+<section class="view hidden" id="v-farmer">
+  <header class="gov-head">
+    <div class="emblem">State<br>Emblem</div><div class="emblem solid">Dept.<br>Logo</div>
+    <div class="gov-title"><h1 data-hi="प्राकृतिक खेती किसान पोर्टल">Natural Farming Farmer Portal</h1><div class="sub">राजीव गाँधी प्राकृतिक खेती खुशहाल किसान योजना · कृषि विभाग, हि.प्र.</div></div>
+    <span class="grow"></span>
+    <div class="lang-toggle"><button class="on" data-lang="en">EN</button><button data-lang="hi">हिं</button></div>
+    <button class="icon-btn" title="Notifications" onclick="fnav('f-dash')">🔔<span class="dot"></span></button>
+    <div class="user-chip"><span class="avatar">RL</span><div><b>Ram Lal Thakur</b><div class="tiny muted">HP1234567890</div></div></div>
+    <button class="btn btn-ghost btn-sm" onclick="go('landing')">Logout</button>
+  </header>
+  <div class="ticker"><span class="tag">📢 UPDATES</span><div class="track">
+    <span>🌧️ IMD: Moderate rain likely in Mandi, Kullu &amp; Shimla on 21–22 Nov — postpone Jeevamrit spray.</span>
+    <span>🌾 Govt procures NF wheat @ ₹60/kg &amp; NF maize @ ₹40/kg — register lots by 30 Nov.</span>
+    <span>📜 Circular: CETARA-NF assessment camps in Karsog block from 25 Nov.</span>
+    <span>🐄 Desi cow purchase subsidy (50%, up to ₹25,000) — applications open.</span>
+    <span>🧑‍🏫 6-day NF training batch at Sundernagar — 2 Dec 2026.</span>
+  </div></div>
+  <div class="app">
+    <nav class="side" id="fSide">
+      <div class="grp">Overview</div>
+      <button class="nav on" data-p="f-dash"><span class="i">🏠</span><span data-hi="डैशबोर्ड">Dashboard</span></button>
+      <button class="nav" data-p="f-profile"><span class="i">👤</span><span data-hi="मेरी प्रोफ़ाइल">My Profile</span></button>
+      <div class="grp">Trade &amp; Income</div>
+      <button class="nav" data-p="f-ledger"><span class="i">📒</span><span data-hi="लेन-देन खाता">Ledger</span></button>
+      <button class="nav" data-p="f-buyers"><span class="i">🧑‍💼</span><span data-hi="खरीदार सूची">Buyers</span></button>
+      <button class="nav" data-p="f-income"><span class="i">📈</span><span data-hi="आय">NF Income</span></button>
+      <button class="nav" data-p="f-auction"><span class="i">🔨</span><span data-hi="ई-नीलामी">E-Auction</span><span class="ct">2</span></button>
+      <div class="grp">Services</div>
+      <button class="nav" data-p="f-services"><span class="i">🗂️</span><span data-hi="सेवाएँ और योजनाएँ">Services &amp; Schemes</span></button>
+      <button class="nav" data-p="f-card"><span class="i">💳</span><span data-hi="स्मार्ट कार्ड">Smart Card</span></button>
+      <button class="nav" data-p="f-grievance"><span class="i">📝</span><span data-hi="शिकायत">Grievance</span></button>
+      <button class="nav" data-p="f-knowledge"><span class="i">📚</span><span data-hi="ज्ञान केंद्र">Knowledge Hub</span></button>
+      <button class="nav" data-p="f-consent"><span class="i">🛡️</span><span data-hi="मेरी सहमति">My Consents</span></button>
+    </nav>
+    <main class="main"><div class="content" id="fContent"></div></main>
+  </div>
+</section>
+
+<!-- ======================================================================
+     VIEW 4 : DEPARTMENT / ADMIN APP
+     ====================================================================== -->
+<section class="view hidden" id="v-admin">
+  <header class="gov-head">
+    <div class="emblem">State<br>Emblem</div><div class="emblem solid">Dept.<br>Logo</div>
+    <div class="gov-title"><h1>Natural Farming Platform – Department Console</h1><div class="sub">कृषि विभाग, हिमाचल प्रदेश · Role-based access</div></div>
+    <span class="grow"></span>
+    <select class="pill-input" style="width:auto;padding:6px 14px;font-size:12px" title="Jurisdiction"><option>Block: Karsog, Mandi</option><option>District: Mandi</option><option>State: Himachal Pradesh</option></select>
+    <button class="icon-btn" title="Alerts">🔔<span class="dot"></span></button>
+    <div class="user-chip"><span class="avatar" style="background:var(--accent);color:#2B1A00">SK</span><div><b>Suresh Kumar</b><div class="tiny muted">BTM · Karsog Block</div></div></div>
+    <button class="btn btn-ghost btn-sm" onclick="go('landing')">Logout</button>
+  </header>
+  <div class="app">
+    <nav class="side" id="aSide">
+      <div class="grp">Monitor</div>
+      <button class="nav on" data-p="a-dash"><span class="i">📊</span>Dashboard</button>
+      <button class="nav" data-p="a-reports"><span class="i">📑</span>Reports</button>
+      <div class="grp">Workflows</div>
+      <button class="nav" data-p="a-queue"><span class="i">✅</span>Verification Queue<span class="ct">23</span></button>
+      <button class="nav" data-p="a-cert"><span class="i">🎖️</span>Certificates &amp; Cards</button>
+      <button class="nav" data-p="a-griev"><span class="i">📝</span>Grievance Desk<span class="ct">7</span></button>
+      <button class="nav" data-p="a-search"><span class="i">🔎</span>Search &amp; Documents</button>
+      <div class="grp">Administer</div>
+      <button class="nav" data-p="a-config"><span class="i">⚙️</span>Configuration Console</button>
+    </nav>
+    <main class="main"><div class="content" id="aContent"></div></main>
+  </div>
+</section>
+
+<div id="modalRoot"></div>
+<script src="app.js"></script>
+</body>
+</html>
